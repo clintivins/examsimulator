@@ -1,0 +1,14 @@
+# Python virtual environment
+pdf_env/
+
+# Temporary extraction files
+question_data_final.json
+questions_data.json
+questions_bank.json
+questions.json
+
+# PDF source (large binary, not needed in repo)
+*.pdf
+
+# macOS
+.DS_Store

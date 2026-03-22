@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS AIF-C01 Exam Simulator</title>
+  <meta name="description" content="Professional AWS Certified AI Practitioner (AIF-C01) exam simulator with 102 questions from the real exam and practice bank." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== SCREEN: HOME ====== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-bg">
+      <div class="home-particles" id="particles-container"></div>
+    </div>
+    <div class="home-content">
+      <div class="home-badge">AWS Certified</div>
+      <h1 class="home-title">
+        <span class="title-line">AIF-C01</span>
+        <span class="title-sub">AI Practitioner</span>
+        <span class="title-exam">Exam Simulator</span>
+      </h1>
+      <p class="home-desc">Master the AWS Certified AI Practitioner certification with our intelligent exam simulator. Train across <strong>254 verified exam questions</strong> covering all 5 exam domains.</p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-total">254</span>
+          <span class="stat-label">Total Questions</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-real">189</span>
+          <span class="stat-label">Real Exam Qs</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-practice">65</span>
+          <span class="stat-label">Practice Qs</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-attempts">0</span>
+          <span class="stat-label">Tests Taken</span>
+        </div>
+      </div>
+
+      <div class="config-panel">
+        <h2 class="config-title">Configure Your Test</h2>
+
+        <div class="config-grid">
+          <div class="config-group">
+            <label class="config-label">Question Source</label>
+            <div class="toggle-group" id="source-toggle">
+              <button class="toggle-btn active" data-value="all" id="src-all">All Questions</button>
+              <button class="toggle-btn" data-value="real" id="src-real">Real Exam Only</button>
+              <button class="toggle-btn" data-value="practice" id="src-practice">Practice Only</button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Question Order</label>
+            <div class="toggle-group" id="order-toggle">
+              <button class="toggle-btn active" data-value="sequential" id="ord-seq">
+                <span class="toggle-icon">≡</span> Sequential
+              </button>
+              <button class="toggle-btn" data-value="random" id="ord-rand">
+                <span class="toggle-icon">⇄</span> Mixed / Random
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Range — only visible in Sequential mode -->
+          <div class="config-group full-width" id="range-group">
+            <label class="config-label">Question Range</label>
+            <div class="range-row">
+              <div class="range-inputs">
+                <div class="range-field">
+                  <span class="range-label">From Q</span>
+                  <input type="number" id="range-from" class="range-input" min="1" max="254" value="1" />
+                </div>
+                <div class="range-sep">→</div>
+                <div class="range-field">
+                  <span class="range-label">To Q</span>
+                  <input type="number" id="range-to" class="range-input" min="1" max="254" value="254" />
+                </div>
+                <button class="range-reset-btn" id="range-reset" title="Reset to full range">All</button>
+              </div>
+              <div class="range-presets">
+                <span class="range-preset-label">Quick:</span>
+                <button class="range-preset-btn" data-from="1"   data-to="20">1–20</button>
+                <button class="range-preset-btn" data-from="21"  data-to="40">21–40</button>
+                <button class="range-preset-btn" data-from="41"  data-to="60">41–60</button>
+                <button class="range-preset-btn" data-from="61"  data-to="100">61–100</button>
+                <button class="range-preset-btn" data-from="101" data-to="150">101–150</button>
+                <button class="range-preset-btn" data-from="151" data-to="189">151–189</button>
+                <button class="range-preset-btn" data-from="190" data-to="254">Practice</button>
+              </div>
+              <div class="range-info" id="range-info">254 questions in range</div>
+            </div>
+          </div>
+
+          <div class="config-group full-width">
+            <label class="config-label">
+              Questions Per Batch: <span class="batch-value" id="batch-display">20</span>
+            </label>
+            <div class="batch-slider-wrap">
+              <input type="range" id="batch-slider" min="5" max="254" value="20" step="5" class="batch-slider" />
+              <div class="batch-presets">
+                <button class="preset-btn" data-val="5">5</button>
+                <button class="preset-btn" data-val="10">10</button>
+                <button class="preset-btn" data-val="20">20</button>
+                <button class="preset-btn" data-val="50">50</button>
+                <button class="preset-btn" data-val="100">100</button>
+                <button class="preset-btn" data-val="254">All</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-start" id="btn-start">
+          <span class="btn-start-icon">▶</span>
+          Start Exam
+          <span class="btn-start-waves"></span>
+        </button>
+      </div>
+
+      <div class="history-section" id="history-section" style="display:none">
+        <h3 class="history-title">Recent Results</h3>
+        <div class="history-list" id="history-list"></div>
+        <button class="btn-clear-history" id="btn-clear-history">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN: EXAM ====== -->
+  <div id="screen-exam" class="screen">
+    <div class="exam-header">
+      <button class="btn-back" id="btn-back-home" title="Exit Exam">
+        ← Exit
+      </button>
+      <div class="exam-meta">
+        <span class="exam-section-tag" id="exam-section-tag">Real Exam</span>
+        <span class="exam-progress-text">Question <span id="current-q-num">1</span> of <span id="total-q-num">20</span></span>
+      </div>
+      <div class="exam-timer" id="exam-timer">
+        <span class="timer-icon">⏱</span>
+        <span id="timer-display">00:00</span>
+      </div>
+    </div>
+
+    <div class="exam-progress-bar">
+      <div class="exam-progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="exam-body">
+      <div class="question-card" id="question-card">
+        <div class="q-number-badge" id="q-badge">Q1</div>
+        <div class="q-multi-badge" id="q-multi-badge" style="display:none">Select all that apply</div>
+
+        <p class="q-text" id="q-text">Loading question...</p>
+
+        <div class="options-list" id="options-list"></div>
+
+        <div class="answer-feedback" id="answer-feedback" style="display:none">
+          <div class="feedback-icon" id="feedback-icon">✓</div>
+          <div class="feedback-content">
+            <div class="feedback-title" id="feedback-title">Correct!</div>
+            <div class="feedback-answer" id="feedback-answer"></div>
+            <div class="feedback-explanation" id="feedback-explanation"></div>
+          </div>
+        </div>
+
+        <div class="q-actions">
+          <button class="btn-submit" id="btn-submit" disabled>Submit Answer</button>
+          <button class="btn-next" id="btn-next" style="display:none">Next Question →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-mini-map" id="exam-mini-map">
+      <div class="mini-map-inner" id="mini-map-dots"></div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN: RESULTS ====== -->
+  <div id="screen-results" class="screen">
+    <div class="results-container">
+      <div class="results-hero" id="results-hero">
+        <div class="results-score-ring">
+          <svg viewBox="0 0 180 180" class="score-ring-svg">
+            <circle cx="90" cy="90" r="80" class="ring-bg" />
+            <circle cx="90" cy="90" r="80" class="ring-fill" id="ring-fill" />
+          </svg>
+          <div class="score-center">
+            <span class="score-pct" id="score-pct">0%</span>
+            <span class="score-label-inner">Score</span>
+          </div>
+        </div>
+        <div class="results-verdict" id="results-verdict">
+          <h2 class="verdict-title" id="verdict-title">Calculating...</h2>
+          <p class="verdict-sub" id="verdict-sub"></p>
+        </div>
+      </div>
+
+      <div class="results-stats">
+        <div class="res-stat correct">
+          <span class="res-stat-num" id="res-correct">0</span>
+          <span class="res-stat-label">Correct</span>
+        </div>
+        <div class="res-stat wrong">
+          <span class="res-stat-num" id="res-wrong">0</span>
+          <span class="res-stat-label">Incorrect</span>
+        </div>
+        <div class="res-stat time">
+          <span class="res-stat-num" id="res-time">0:00</span>
+          <span class="res-stat-label">Time Taken</span>
+        </div>
+        <div class="res-stat avg">
+          <span class="res-stat-num" id="res-avg">0s</span>
+          <span class="res-stat-label">Avg/Question</span>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn-results-home" id="btn-results-home">← Back to Home</button>
+        <button class="btn-results-review" id="btn-results-review">Review Answers</button>
+        <button class="btn-results-retry" id="btn-results-retry">Retry Same Batch</button>
+      </div>
+
+      <!-- Review section -->
+      <div class="review-section" id="review-section" style="display:none">
+        <h3 class="review-title">Answer Review</h3>
+        <div class="review-filter">
+          <button class="review-filter-btn active" data-filter="all" id="review-all">All</button>
+          <button class="review-filter-btn" data-filter="correct" id="review-correct-filter">Correct</button>
+          <button class="review-filter-btn" data-filter="wrong" id="review-wrong-filter">Incorrect</button>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="question_data_embed.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
